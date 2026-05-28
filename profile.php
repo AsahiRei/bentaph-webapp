@@ -60,6 +60,10 @@ $row = mysqli_fetch_array(mysqli_query($conn, "SELECT * FROM users WHERE id = $_
                         <label for="address" class="form-label">Delivery Address</label>
                         <textarea rows="3" class="form-control" name="delivery-address" required><?php echo $row['delivery_address']; ?></textarea>
                     </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" name="password" value="<?php echo $row['password']; ?>" required>
+                    </div>
                 </div>
                 <?php
                 if (isset($_POST['btn-save'])) {
@@ -67,7 +71,8 @@ $row = mysqli_fetch_array(mysqli_query($conn, "SELECT * FROM users WHERE id = $_
                     $email = $_POST['email-address'];
                     $contact = $_POST['contact-number'];
                     $address = $_POST['delivery-address'];
-                    mysqli_query($conn, "UPDATE users SET fullname = '$fullname', email = '$email', contact_number = '$contact', delivery_address = '$address' WHERE id = $_SESSION[id]");
+                    $password = $_POST['password'];
+                    mysqli_query($conn, "UPDATE users SET fullname = '$fullname', email = '$email', contact_number = '$contact', delivery_address = '$address', password = '$password' WHERE id = $_SESSION[id]");
                     echo "<script>window.location.href='profile.php';</script>";
                 }
                 ?>

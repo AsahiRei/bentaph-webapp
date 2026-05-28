@@ -163,7 +163,7 @@ $product = mysqli_fetch_array(mysqli_query($conn, "SELECT * FROM products WHERE 
                                     <?php
                                     } else {
                                     ?>
-                                        <p class="text-danger fs-4">Out of stock</p>
+                                        <p class="text-danger fs-4">Sold Out</p>
                                     <?php
                                     }
                                     ?>

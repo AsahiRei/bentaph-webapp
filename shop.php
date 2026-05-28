@@ -109,9 +109,14 @@ $row = mysqli_fetch_array(mysqli_query($conn, "SELECT * FROM users WHERE id = $_
                         <input type="text" class="form-control" placeholder="Search products..." name="search">
                         <select class="form-select" style="width: 160px;" name="category">
                             <option>All categories</option>
-                            <option value="Food">Food</option>
-                            <option value="Body Care">Body Care</option>
-                            <option value="Gadget">Gadget</option>
+                            <?php
+                            $q = mysqli_query($conn, "SELECT * FROM categories");
+                            while ($row = mysqli_fetch_array($q)) {
+                            ?>
+                                <option value="<?php echo $row['category_name']; ?>"><?php echo $row['category_name']; ?></option>
+                            <?php
+                            }
+                            ?>
                         </select>
                         <button type="submit" class="btn btn-primary">Search</button>
                     </div>

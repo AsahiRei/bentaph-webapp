@@ -183,7 +183,7 @@ $user = mysqli_fetch_array(mysqli_query($conn, "SELECT * FROM users WHERE id = $
                                         Total: ₱<?php echo number_format($total, 2); ?>
                                     </h5>
                                     <button class="btn btn-primary w-100" type="submit" name="place-order">
-                                        Place Order
+                                        Proceed
                                     </button>
                                     <?php
                                     if (isset($_POST['place-order'])) {
