@@ -189,10 +189,10 @@ if (!isset($_SESSION['admin-id'])) {
                                     </thead>
                                     <tbody>
                                         <?php
-                                        $q = mysqli_query($conn, "SELECT * FROM transactions WHERE status = 'Pending'");
+                                        $q = mysqli_query($conn, "SELECT * FROM transactions WHERE status = 'Pending' ORDER BY order_date DESC");
                                         if (isset($_POST['btnsearch'])) {
                                             $search = $_POST['search'];
-                                            $q = mysqli_query($conn, "SELECT * FROM transactions WHERE status = 'Pending' AND (client_name LIKE '%$search%' OR order_date LIKE '%$search%' OR delivery_address LIKE '%$search%')");
+                                            $q = mysqli_query($conn, "SELECT * FROM transactions WHERE status = 'Pending' AND (client_name LIKE '%$search%' OR order_date LIKE '%$search%' OR delivery_address LIKE '%$search%') ORDER BY order_date DESC");
                                         }
                                         while ($row = mysqli_fetch_array($q)) {
                                         ?>
